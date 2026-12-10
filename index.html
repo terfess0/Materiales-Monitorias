@@ -947,23 +947,71 @@
       }
     }
 
+    @property --card-beam-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    @keyframes cardBeamSpin {
+      to {
+        --card-beam-angle: 360deg;
+      }
+    }
+
+    .infografias-grid .carousel-item::after,
+    .carousel-item-video::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: conic-gradient(
+        from var(--card-beam-angle),
+        transparent 0deg,
+        transparent 334deg,
+        rgba(0, 89, 78, 0.18) 345deg,
+        rgba(0, 148, 130, 0.72) 355deg,
+        rgba(45, 212, 191, 0.95) 359deg,
+        transparent 360deg
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 3;
+      animation: cardBeamSpin 7s linear infinite;
+    }
+
+    .infografias-grid .carousel-item:nth-child(2n)::after,
+    .carousel-item-video:nth-child(2n)::after {
+      animation-delay: -2.3s;
+    }
+
+    .infografias-grid .carousel-item:nth-child(3n)::after,
+    .carousel-item-video:nth-child(3n)::after {
+      animation-delay: -4.6s;
+    }
+
     .carousel-item-video {
-      border: 1px solid #cbd5e1;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
       background: #ffffff;
-      max-width: 440px;
+      max-width: 310px;
     }
 
     .carousel-item-video .carousel-item-img-wrap {
-      height: 250px;
+      height: 170px;
       background-color: #0f172a;
     }
 
     .carousel-item-video[data-video-orientation="vertical"] {
-      max-width: 340px;
+      max-width: 260px;
     }
 
     .carousel-item-video[data-video-orientation="vertical"] .carousel-item-img-wrap {
-      height: 280px;
+      height: 170px;
     }
 
     .carousel-item-video[data-video-orientation="vertical"] .carousel-item-img-wrap img {
@@ -971,20 +1019,24 @@
       background-color: #0f172a;
     }
 
+    .carousel-item-video .carousel-item-info {
+      padding: 9px 11px;
+    }
+
     .carousel-video-play-btn {
       position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 56px;
-      height: 56px;
+      width: 44px;
+      height: 44px;
       background: rgba(0, 89, 78, 0.92);
       color: #ffffff;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
       transition: transform 0.25s ease, background-color 0.2s ease;
       pointer-events: none;
     }
@@ -1006,17 +1058,17 @@
 
     .video-card-actions {
       display: flex;
-      gap: 8px;
-      margin-top: 12px;
+      gap: 6px;
+      margin-top: 8px;
       flex-wrap: wrap;
     }
 
     .video-card-btn {
       flex: 1;
-      min-width: 110px;
+      min-width: 96px;
       text-align: center;
       font-size: 0.82rem;
-      padding: 7px 10px;
+      padding: 5px 8px;
       font-weight: 600;
       border-radius: 6px;
       text-decoration: none;
@@ -2877,7 +2929,7 @@
                   </svg>
                   14 de noviembre de 2026
                 </div>
-                <h3 class="carousel-item-title">🎬 Video: Pilas y Colas en C++</h3>
+                <h3 class="carousel-item-title">Video: Pilas y Colas en C++</h3>
                 <p class="carousel-item-subtitle">Implementación práctica con nodos y punteros • verTope(), apilar,
                   encolar y liberación de memoria</p>
                 <div class="video-card-actions">
@@ -2919,7 +2971,7 @@
                   </svg>
                   6 de noviembre de 2026
                 </div>
-                <h3 class="carousel-item-title">🎬 Video: Fundamentos de Pilas y Colas</h3>
+                <h3 class="carousel-item-title">Video: Fundamentos de Pilas y Colas</h3>
                 <p class="carousel-item-subtitle">Cápsula explicativa • Estructuras LIFO y FIFO, operaciones push/pop y
                   aplicaciones prácticas</p>
                 <div class="video-card-actions">
@@ -2961,7 +3013,7 @@
                   </svg>
                   28 de octubre de 2026
                 </div>
-                <h3 class="carousel-item-title">🎬 Video: Algoritmos de Ordenamiento</h3>
+                <h3 class="carousel-item-title">Video: Algoritmos de Ordenamiento</h3>
                 <p class="carousel-item-subtitle">Cápsula explicativa en formato vertical (9:16) • Comparación visual y
                   mecanismo de swap</p>
                 <div class="video-card-actions">
