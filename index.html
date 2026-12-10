@@ -726,6 +726,131 @@
     }
 
     /* Estilos de Carruseles Múltiples y Videos */
+    /* Álbumes y Cuadrícula Sobria de Infografías */
+    .album-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .album-tab-btn {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .album-tab-btn:hover {
+      border-color: #00594e;
+      color: #00594e;
+    }
+
+    .album-tab-btn.active {
+      background: #00594e;
+      border-color: #00594e;
+      color: #ffffff;
+    }
+
+    .album-tab-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 3px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .album-tab-btn.active .album-tab-count {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .infografias-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .infografias-grid .carousel-item {
+      width: auto;
+      max-width: none;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .infografias-grid .carousel-item.is-hidden-album {
+      display: none;
+    }
+
+    .infografias-grid .carousel-item-img-wrap {
+      height: 175px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .infografias-grid .carousel-item-info {
+      padding: 11px 13px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .infografia-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .infografia-meta-row .carousel-item-date-text {
+      margin-bottom: 0;
+    }
+
+    .infografia-topic-pill {
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #475569;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      padding: 1px 6px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .album-expand-wrap {
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .album-expand-btn {
+      background: #ffffff;
+      color: #00594e;
+      border: 1px solid #00594e;
+      border-radius: 5px;
+      padding: 8px 18px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .album-expand-btn:hover {
+      background: #00594e;
+      color: #ffffff;
+    }
     .carousel-group {
       margin-bottom: 34px;
     }
@@ -1910,7 +2035,7 @@
         Haz clic en cualquier infografía para explorarla con zoom interactivo, o reproduce las cápsulas explicativas en video directamente en su carrusel.
       </p>
 
-      <!-- CARRUSEL 1: INFOGRAFÍAS -->
+      <!-- ÁLBUMES Y CUADRÍCULA DE INFOGRAFÍAS -->
       <div class="carousel-group">
         <div class="carousel-group-header">
           <h3 class="carousel-group-title">
@@ -1919,19 +2044,28 @@
               <circle cx="8.5" cy="8.5" r="1.5"></circle>
               <polyline points="21 15 16 10 5 21"></polyline>
             </svg>
-            Infografías y Guías Visuales
+            Infografías y Guías Visuales por Tema
           </h3>
+          <span class="carousel-group-subtitle">Filtra por álbum temático o explora de la más reciente a la más antigua</span>
         </div>
 
-        <div class="carousel-container" data-carousel="images">
-          <button type="button" class="carousel-nav-btn prev" aria-label="Infografía anterior" onclick="scrollCarousel('infografiasTrack', -1)">&lsaquo;</button>
-          
-          <div class="carousel-track" id="infografiasTrack">
-            <!-- Item 1: infografia-insertar-en-orden-mayor-a-menor.png (27 Nov 2026 14:11) -->
-            <article class="carousel-item" data-full-img="./images/infografia-insertar-en-orden-mayor-a-menor.png"
-              data-img-title="Infografía: Insertar en Orden (Mayor a Menor) en un Arreglo en C++" title="Toca para ampliar y explorar con zoom">
+        <div class="album-filter-bar" id="albumFilterBar" role="tablist" aria-label="Álbumes de infografías por tema">
+          <button type="button" class="album-tab-btn active" data-album="todos">Todas <span class="album-tab-count">32</span></button>
+          <button type="button" class="album-tab-btn" data-album="pilas">Pilas (LIFO) <span class="album-tab-count">0</span></button>
+          <button type="button" class="album-tab-btn" data-album="colas">Colas (FIFO) <span class="album-tab-count">0</span></button>
+          <button type="button" class="album-tab-btn" data-album="deque">Deque <span class="album-tab-count">0</span></button>
+          <button type="button" class="album-tab-btn" data-album="arreglos">Arreglos <span class="album-tab-count">0</span></button>
+          <button type="button" class="album-tab-btn" data-album="listas">Listas Enlazadas <span class="album-tab-count">0</span></button>
+          <button type="button" class="album-tab-btn" data-album="archivos">Archivos <span class="album-tab-count">0</span></button>
+          <button type="button" class="album-tab-btn" data-album="repaso">Repaso (5 Preguntas) <span class="album-tab-count">0</span></button>
+          <button type="button" class="album-tab-btn" data-album="fundamentos">Fundamentos / Big O <span class="album-tab-count">0</span></button>
+        </div>
+
+        <div class="infografias-grid" id="infografiasTrack">
+            <article class="carousel-item" data-albums="pilas" data-full-img="./images/infografia-decimal-a-binario-pila.png"
+              data-img-title="Infografía: Decimal a Binario con una Pila en C++" title="Toca para ampliar y explorar con zoom">
               <div class="carousel-item-img-wrap">
-                <img src="./images/infografia-insertar-en-orden-mayor-a-menor.png" alt="Infografía de Insertar un elemento en orden de mayor a menor en un arreglo en C++" loading="lazy">
+                <img src="./images/infografia-decimal-a-binario-pila.png" alt="Infografía: Decimal a Binario con una Pila en C++" loading="lazy">
                 <span class="carousel-item-badge">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="11" cy="11" r="8"></circle>
@@ -1943,25 +2077,347 @@
                 </span>
               </div>
               <div class="carousel-item-info">
-                <div class="carousel-item-date-text">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <div class="infografia-meta-row">
+                  <div class="carousel-item-date-text">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                     <line x1="16" y1="2" x2="16" y2="6"></line>
                     <line x1="8" y1="2" x2="8" y2="6"></line>
                     <line x1="3" y1="10" x2="21" y2="10"></line>
                   </svg>
-                  27 de noviembre de 2026
+                    9 de diciembre de 2026
+                  </div>
+                  <span class="infografia-topic-pill">Pilas</span>
                 </div>
-                <h3 class="carousel-item-title">Infografía - Insertar en Orden (Mayor a Menor)</h3>
-                <p class="carousel-item-subtitle">Función insertarOrdenado() O(N): desplazamiento de elementos menores a la derecha e inserción directa sin pedir posición</p>
+                <h3 class="carousel-item-title">Decimal a Binario con Pila</h3>
+                <p class="carousel-item-subtitle">Conversión de decimal a binario apilando residuos (n % 2) y desapilando en orden inverso LIFO</p>
               </div>
             </article>
 
-            <!-- Item 2: infografia-insertar-en-posicion.gif (27 Nov 2026 11:43) -->
-            <article class="carousel-item" data-full-img="./images/infografia-insertar-en-posicion.gif"
+            <article class="carousel-item" data-albums="deque" data-full-img="./images/infografia-push-front-deque-nodos.png"
+              data-img-title="Infografía: push_front en un Deque con Nodos en C++" title="Toca para ampliar y explorar con zoom">
+              <div class="carousel-item-img-wrap">
+                <img src="./images/infografia-push-front-deque-nodos.png" alt="Infografía: push_front en un Deque con Nodos en C++" loading="lazy">
+                <span class="carousel-item-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                  </svg>
+                  Toca para ampliar
+                </span>
+              </div>
+              <div class="carousel-item-info">
+                <div class="infografia-meta-row">
+                  <div class="carousel-item-date-text">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                    5 de diciembre de 2026
+                  </div>
+                  <span class="infografia-topic-pill">Deque</span>
+                </div>
+                <h3 class="carousel-item-title">push_front() en Deque con Nodos</h3>
+                <p class="carousel-item-subtitle">Inserción O(1) al frente de un deque doblemente enlazado actualizando punteros frente, fin y ant</p>
+              </div>
+            </article>
+
+            <article class="carousel-item" data-albums="deque" data-full-img="./images/infografia-pop-front-deque-nodos.png"
+              data-img-title="Infografía: pop_front en un Deque con Nodos en C++" title="Toca para ampliar y explorar con zoom">
+              <div class="carousel-item-img-wrap">
+                <img src="./images/infografia-pop-front-deque-nodos.png" alt="Infografía: pop_front en un Deque con Nodos en C++" loading="lazy">
+                <span class="carousel-item-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                  </svg>
+                  Toca para ampliar
+                </span>
+              </div>
+              <div class="carousel-item-info">
+                <div class="infografia-meta-row">
+                  <div class="carousel-item-date-text">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                    5 de diciembre de 2026
+                  </div>
+                  <span class="infografia-topic-pill">Deque</span>
+                </div>
+                <h3 class="carousel-item-title">pop_front() en Deque con Nodos</h3>
+                <p class="carousel-item-subtitle">Eliminación O(1) al frente de un deque con nodos, ajuste de enlaces y liberación de memoria</p>
+              </div>
+            </article>
+
+            <article class="carousel-item" data-albums="colas" data-full-img="./images/infografia-fila-de-turnos-cola.png"
+              data-img-title="Infografía: Fila de Turnos con una Cola en C++" title="Toca para ampliar y explorar con zoom">
+              <div class="carousel-item-img-wrap">
+                <img src="./images/infografia-fila-de-turnos-cola.png" alt="Infografía: Fila de Turnos con una Cola en C++" loading="lazy">
+                <span class="carousel-item-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                  </svg>
+                  Toca para ampliar
+                </span>
+              </div>
+              <div class="carousel-item-info">
+                <div class="infografia-meta-row">
+                  <div class="carousel-item-date-text">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                    4 de diciembre de 2026
+                  </div>
+                  <span class="infografia-topic-pill">Colas</span>
+                </div>
+                <h3 class="carousel-item-title">Fila de Turnos con una Cola</h3>
+                <p class="carousel-item-subtitle">Caso práctico FIFO: gestión de turnos por orden de llegada usando encolar y desencolar</p>
+              </div>
+            </article>
+
+            <article class="carousel-item" data-albums="archivos" data-full-img="./images/infografia-guardar-leer-registros-archivos.png"
+              data-img-title="Infografía: Guardar y Leer Registros en Archivos en C++" title="Toca para ampliar y explorar con zoom">
+              <div class="carousel-item-img-wrap">
+                <img src="./images/infografia-guardar-leer-registros-archivos.png" alt="Infografía: Guardar y Leer Registros en Archivos en C++" loading="lazy">
+                <span class="carousel-item-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                  </svg>
+                  Toca para ampliar
+                </span>
+              </div>
+              <div class="carousel-item-info">
+                <div class="infografia-meta-row">
+                  <div class="carousel-item-date-text">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                    4 de diciembre de 2026
+                  </div>
+                  <span class="infografia-topic-pill">Archivos</span>
+                </div>
+                <h3 class="carousel-item-title">Guardar y Leer Registros en Archivos</h3>
+                <p class="carousel-item-subtitle">Persistencia de estructuras struct en disco con flujos de archivo (ofstream / ifstream) en C++</p>
+              </div>
+            </article>
+
+            <article class="carousel-item" data-albums="deque repaso" data-full-img="./images/infografia-5-preguntas-deque.png"
+              data-img-title="Infografía: 5 Preguntas sobre Deque en C++" title="Toca para ampliar y explorar con zoom">
+              <div class="carousel-item-img-wrap">
+                <img src="./images/infografia-5-preguntas-deque.png" alt="Infografía: 5 Preguntas sobre Deque en C++" loading="lazy">
+                <span class="carousel-item-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                  </svg>
+                  Toca para ampliar
+                </span>
+              </div>
+              <div class="carousel-item-info">
+                <div class="infografia-meta-row">
+                  <div class="carousel-item-date-text">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                    3 de diciembre de 2026
+                  </div>
+                  <span class="infografia-topic-pill">Repaso • Deque</span>
+                </div>
+                <h3 class="carousel-item-title">5 Preguntas sobre Deque</h3>
+                <p class="carousel-item-subtitle">Repaso rápido con preguntas y respuestas clave sobre colas de doble extremo y operaciones O(1)</p>
+              </div>
+            </article>
+
+            <article class="carousel-item" data-albums="pilas colas" data-full-img="./images/infografia-pilas-colas-libreria-vs-nodos.png"
+              data-img-title="Infografía: Pilas y Colas — Librería STL vs Nodos en C++" title="Toca para ampliar y explorar con zoom">
+              <div class="carousel-item-img-wrap">
+                <img src="./images/infografia-pilas-colas-libreria-vs-nodos.png" alt="Infografía: Pilas y Colas — Librería STL vs Nodos en C++" loading="lazy">
+                <span class="carousel-item-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                  </svg>
+                  Toca para ampliar
+                </span>
+              </div>
+              <div class="carousel-item-info">
+                <div class="infografia-meta-row">
+                  <div class="carousel-item-date-text">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                    2 de diciembre de 2026
+                  </div>
+                  <span class="infografia-topic-pill">Pilas y Colas</span>
+                </div>
+                <h3 class="carousel-item-title">Pilas y Colas: STL vs Nodos</h3>
+                <p class="carousel-item-subtitle">Comparativa práctica entre implementar pilas/colas con nodos propios o usar std::stack / std::queue</p>
+              </div>
+            </article>
+
+            <article class="carousel-item" data-albums="listas repaso" data-full-img="./images/infografia-5-preguntas-listas-enlazadas.png"
+              data-img-title="Infografía: 5 Preguntas sobre Listas Enlazadas en C++" title="Toca para ampliar y explorar con zoom">
+              <div class="carousel-item-img-wrap">
+                <img src="./images/infografia-5-preguntas-listas-enlazadas.png" alt="Infografía: 5 Preguntas sobre Listas Enlazadas en C++" loading="lazy">
+                <span class="carousel-item-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                  </svg>
+                  Toca para ampliar
+                </span>
+              </div>
+              <div class="carousel-item-info">
+                <div class="infografia-meta-row">
+                  <div class="carousel-item-date-text">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                    30 de noviembre de 2026
+                  </div>
+                  <span class="infografia-topic-pill">Repaso • Listas</span>
+                </div>
+                <h3 class="carousel-item-title">5 Preguntas sobre Listas Enlazadas</h3>
+                <p class="carousel-item-subtitle">Preguntas esenciales sobre nodos, punteros, cabeza, nullptr y complejidad en listas enlazadas</p>
+              </div>
+            </article>
+
+            <article class="carousel-item" data-albums="arreglos repaso" data-full-img="./images/infografia-5-preguntas-arreglos.png"
+              data-img-title="Infografía: 5 Preguntas sobre Arreglos en C++" title="Toca para ampliar y explorar con zoom">
+              <div class="carousel-item-img-wrap">
+                <img src="./images/infografia-5-preguntas-arreglos.png" alt="Infografía: 5 Preguntas sobre Arreglos en C++" loading="lazy">
+                <span class="carousel-item-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                  </svg>
+                  Toca para ampliar
+                </span>
+              </div>
+              <div class="carousel-item-info">
+                <div class="infografia-meta-row">
+                  <div class="carousel-item-date-text">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                    28 de noviembre de 2026
+                  </div>
+                  <span class="infografia-topic-pill">Repaso • Arreglos</span>
+                </div>
+                <h3 class="carousel-item-title">5 Preguntas sobre Arreglos</h3>
+                <p class="carousel-item-subtitle">Repaso de conceptos clave sobre arreglos estáticos, índices, memoria contigua y desplazamientos</p>
+              </div>
+            </article>
+
+            <article class="carousel-item" data-albums="colas repaso" data-full-img="./images/infografia-5-preguntas-colas-nodos.png"
+              data-img-title="Infografía: 5 Preguntas sobre Colas con Nodos en C++" title="Toca para ampliar y explorar con zoom">
+              <div class="carousel-item-img-wrap">
+                <img src="./images/infografia-5-preguntas-colas-nodos.png" alt="Infografía: 5 Preguntas sobre Colas con Nodos en C++" loading="lazy">
+                <span class="carousel-item-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                  </svg>
+                  Toca para ampliar
+                </span>
+              </div>
+              <div class="carousel-item-info">
+                <div class="infografia-meta-row">
+                  <div class="carousel-item-date-text">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                    28 de noviembre de 2026
+                  </div>
+                  <span class="infografia-topic-pill">Repaso • Colas</span>
+                </div>
+                <h3 class="carousel-item-title">5 Preguntas sobre Colas con Nodos</h3>
+                <p class="carousel-item-subtitle">Preguntas y respuestas sobre punteros frente/fin, cola vacía y operaciones FIFO con nodos</p>
+              </div>
+            </article>
+
+            <article class="carousel-item" data-albums="arreglos" data-full-img="./images/infografia-insertar-en-orden-mayor-a-menor.png"
+              data-img-title="Infografía: Insertar en Orden (Mayor a Menor) en un Arreglo en C++" title="Toca para ampliar y explorar con zoom">
+              <div class="carousel-item-img-wrap">
+                <img src="./images/infografia-insertar-en-orden-mayor-a-menor.png" alt="Infografía: Insertar en Orden (Mayor a Menor) en un Arreglo en C++" loading="lazy">
+                <span class="carousel-item-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                  </svg>
+                  Toca para ampliar
+                </span>
+              </div>
+              <div class="carousel-item-info">
+                <div class="infografia-meta-row">
+                  <div class="carousel-item-date-text">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                    27 de noviembre de 2026
+                  </div>
+                  <span class="infografia-topic-pill">Arreglos</span>
+                </div>
+                <h3 class="carousel-item-title">Insertar en Orden (Mayor a Menor)</h3>
+                <p class="carousel-item-subtitle">Función insertarOrdenado() O(N): desplazamiento de elementos menores a la derecha e inserción directa</p>
+              </div>
+            </article>
+
+            <article class="carousel-item" data-albums="arreglos" data-full-img="./images/infografia-insertar-en-posicion.gif"
               data-img-title="Infografía Animada: Insertar en una Posición en un Arreglo en C++" title="Toca para ampliar y explorar con zoom">
               <div class="carousel-item-img-wrap">
-                <img src="./images/infografia-insertar-en-posicion.gif" alt="Infografía animada de insertar en una posición de un arreglo en C++" loading="lazy">
+                <img src="./images/infografia-insertar-en-posicion.gif" alt="Infografía Animada: Insertar en una Posición en un Arreglo en C++" loading="lazy">
                 <span class="carousel-item-badge" style="background: rgba(0, 89, 78, 0.9);">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <polygon points="5 3 19 12 5 21 5 3"></polygon>
@@ -1970,25 +2426,27 @@
                 </span>
               </div>
               <div class="carousel-item-info">
-                <div class="carousel-item-date-text">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <div class="infografia-meta-row">
+                  <div class="carousel-item-date-text">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                     <line x1="16" y1="2" x2="16" y2="6"></line>
                     <line x1="8" y1="2" x2="8" y2="6"></line>
                     <line x1="3" y1="10" x2="21" y2="10"></line>
                   </svg>
-                  27 de noviembre de 2026
+                    27 de noviembre de 2026
+                  </div>
+                  <span class="infografia-topic-pill">Arreglos</span>
                 </div>
-                <h3 class="carousel-item-title">Infografía Animada - Insertar en Posición</h3>
-                <p class="carousel-item-subtitle">Demostración interactiva paso a paso de apertura de hueco hacia la derecha e inserción de valor en posición indicada</p>
+                <h3 class="carousel-item-title">Insertar en Posición (Animada)</h3>
+                <p class="carousel-item-subtitle">Demostración paso a paso de apertura de hueco hacia la derecha e inserción en posición indicada</p>
               </div>
             </article>
 
-            <!-- Item 3: infografia-eliminar-de-un-arreglo.png (27 Nov 2026 06:44) -->
-            <article class="carousel-item" data-full-img="./images/infografia-eliminar-de-un-arreglo.png"
+            <article class="carousel-item" data-albums="arreglos" data-full-img="./images/infografia-eliminar-de-un-arreglo.png"
               data-img-title="Infografía: Eliminar de un Arreglo según su Valor en C++" title="Toca para ampliar y explorar con zoom">
               <div class="carousel-item-img-wrap">
-                <img src="./images/infografia-eliminar-de-un-arreglo.png" alt="Infografía de Eliminar un elemento de un arreglo en C++" loading="lazy">
+                <img src="./images/infografia-eliminar-de-un-arreglo.png" alt="Infografía: Eliminar de un Arreglo según su Valor en C++" loading="lazy">
                 <span class="carousel-item-badge">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="11" cy="11" r="8"></circle>
@@ -2000,25 +2458,27 @@
                 </span>
               </div>
               <div class="carousel-item-info">
-                <div class="carousel-item-date-text">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <div class="infografia-meta-row">
+                  <div class="carousel-item-date-text">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                     <line x1="16" y1="2" x2="16" y2="6"></line>
                     <line x1="8" y1="2" x2="8" y2="6"></line>
                     <line x1="3" y1="10" x2="21" y2="10"></line>
                   </svg>
-                  27 de noviembre de 2026
+                    27 de noviembre de 2026
+                  </div>
+                  <span class="infografia-topic-pill">Arreglos</span>
                 </div>
-                <h3 class="carousel-item-title">Infografía - Eliminar de un Arreglo</h3>
-                <p class="carousel-item-subtitle">Búsqueda secuencial del elemento, corrimiento de elementos a la izquierda para tapar el hueco y decremento de cantidad</p>
+                <h3 class="carousel-item-title">Eliminar de un Arreglo</h3>
+                <p class="carousel-item-subtitle">Búsqueda secuencial del elemento, corrimiento hacia la izquierda para tapar el hueco y decremento</p>
               </div>
             </article>
 
-            <!-- Item 1: infografia_buscar_y_reemplazar_en_una_cola.png (25 Nov 2026) -->
-            <article class="carousel-item" data-full-img="./images/infografia_buscar_y_reemplazar_en_una_cola.png"
+            <article class="carousel-item" data-albums="colas" data-full-img="./images/infografia_buscar_y_reemplazar_en_una_cola.png"
               data-img-title="Infografía: Buscar y Reemplazar un Número en una Cola con Nodos en C++" title="Toca para ampliar y explorar con zoom">
               <div class="carousel-item-img-wrap">
-                <img src="./images/infografia_buscar_y_reemplazar_en_una_cola.png" alt="Infografía de Buscar y Reemplazar un Número en una Cola con Nodos en C++" loading="lazy">
+                <img src="./images/infografia_buscar_y_reemplazar_en_una_cola.png" alt="Infografía: Buscar y Reemplazar un Número en una Cola con Nodos en C++" loading="lazy">
                 <span class="carousel-item-badge">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="11" cy="11" r="8"></circle>
@@ -2030,25 +2490,27 @@
                 </span>
               </div>
               <div class="carousel-item-info">
-                <div class="carousel-item-date-text">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <div class="infografia-meta-row">
+                  <div class="carousel-item-date-text">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                     <line x1="16" y1="2" x2="16" y2="6"></line>
                     <line x1="8" y1="2" x2="8" y2="6"></line>
                     <line x1="3" y1="10" x2="21" y2="10"></line>
                   </svg>
-                  25 de noviembre de 2026
+                    25 de noviembre de 2026
+                  </div>
+                  <span class="infografia-topic-pill">Colas</span>
                 </div>
-                <h3 class="carousel-item-title">Infografía - Buscar y Reemplazar en una Cola</h3>
-                <p class="carousel-item-subtitle">Recorrido en orden FIFO con nodos: desapilar, comparar con el valor buscado, modificar y volver a encolar en O(N)</p>
+                <h3 class="carousel-item-title">Buscar y Reemplazar en una Cola</h3>
+                <p class="carousel-item-subtitle">Recorrido en orden FIFO con nodos: desencolar, comparar, modificar y volver a encolar en O(N)</p>
               </div>
             </article>
 
-            <!-- Diapositivas PDF: Colas Dinámicas en C++ (25 Nov 2026) -->
-            <article class="carousel-item" data-full-img="./images/Colas_Dinamicas_en_C_portada.jpg"
-              data-img-title="Presentación PDF: Colas en C++ con Nodos Enlazados (Arquitectura Dinámica)" title="Toca para ampliar o abrir el PDF completo">
+            <article class="carousel-item" data-albums="colas" data-full-img="./images/Colas_Dinamicas_en_C_portada.jpg"
+              data-img-title="Presentación PDF: Colas en C++ con Nodos Enlazados (Arquitectura Dinámica)" title="Toca para ampliar y explorar con zoom">
               <div class="carousel-item-img-wrap">
-                <img src="./images/Colas_Dinamicas_en_C_portada.jpg" alt="Presentación PDF de Colas en C++ con Nodos Enlazados" loading="lazy">
+                <img src="./images/Colas_Dinamicas_en_C_portada.jpg" alt="Presentación PDF: Colas en C++ con Nodos Enlazados (Arquitectura Dinámica)" loading="lazy">
                 <span class="carousel-item-badge" style="background: rgba(185, 28, 28, 0.9);">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -2058,16 +2520,19 @@
                 </span>
               </div>
               <div class="carousel-item-info">
-                <div class="carousel-item-date-text">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <div class="infografia-meta-row">
+                  <div class="carousel-item-date-text">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                     <line x1="16" y1="2" x2="16" y2="6"></line>
                     <line x1="8" y1="2" x2="8" y2="6"></line>
                     <line x1="3" y1="10" x2="21" y2="10"></line>
                   </svg>
-                  25 de noviembre de 2026
+                    25 de noviembre de 2026
+                  </div>
+                  <span class="infografia-topic-pill">Colas • PDF</span>
                 </div>
-                <h3 class="carousel-item-title">📄 Presentación - Colas Dinámicas en C++</h3>
+                <h3 class="carousel-item-title">📄 Presentación: Colas Dinámicas</h3>
                 <p class="carousel-item-subtitle">Arquitectura con nodos enlazados, frente/fin, operaciones encolar, desencolar, modificar y memoria</p>
                 <div style="margin-top: 10px;">
                   <a href="./pdf/Colas_Din%C3%A1micas_en_C.pdf" class="guide-btn" style="font-size: 0.78rem; padding: 5px 12px; display: inline-flex; align-items: center; gap: 6px;" target="_blank" onclick="event.stopPropagation();">
@@ -2081,11 +2546,10 @@
               </div>
             </article>
 
-            <!-- Item 1: Infografía de símbolos balanceados en C++-3.png (21 Nov 2026 11:45) -->
-            <article class="carousel-item" data-full-img="./images/Infograf%C3%ADa%20de%20s%C3%ADmbolos%20balanceados%20en%20C++-3.png"
+            <article class="carousel-item" data-albums="pilas" data-full-img="./images/Infograf%C3%ADa%20de%20s%C3%ADmbolos%20balanceados%20en%20C++-3.png"
               data-img-title="Infografía: Verificar Símbolos de Apertura y Cierre en C++" title="Toca para ampliar y explorar con zoom">
               <div class="carousel-item-img-wrap">
-                <img src="./images/Infograf%C3%ADa%20de%20s%C3%ADmbolos%20balanceados%20en%20C++-3.png" alt="Infografía de Verificar Símbolos de Apertura y Cierre con Pilas en C++" loading="lazy">
+                <img src="./images/Infograf%C3%ADa%20de%20s%C3%ADmbolos%20balanceados%20en%20C++-3.png" alt="Infografía: Verificar Símbolos de Apertura y Cierre en C++" loading="lazy">
                 <span class="carousel-item-badge">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="11" cy="11" r="8"></circle>
@@ -2097,25 +2561,27 @@
                 </span>
               </div>
               <div class="carousel-item-info">
-                <div class="carousel-item-date-text">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <div class="infografia-meta-row">
+                  <div class="carousel-item-date-text">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                     <line x1="16" y1="2" x2="16" y2="6"></line>
                     <line x1="8" y1="2" x2="8" y2="6"></line>
                     <line x1="3" y1="10" x2="21" y2="10"></line>
                   </svg>
-                  21 de noviembre de 2026
+                    21 de noviembre de 2026
+                  </div>
+                  <span class="infografia-topic-pill">Pilas</span>
                 </div>
-                <h3 class="carousel-item-title">Infografía - Símbolos de Apertura y Cierre</h3>
-                <p class="carousel-item-subtitle">Validación con pila de paréntesis, corchetes y llaves: apilar aperturas y comparar cierres en orden inverso</p>
+                <h3 class="carousel-item-title">Símbolos de Apertura y Cierre</h3>
+                <p class="carousel-item-subtitle">Validación con pila de paréntesis, corchetes y llaves: apilar aperturas y comparar cierres</p>
               </div>
             </article>
 
-            <!-- Item 2: Invertir una palabra con una pila@1x.png (21 Nov 2026 08:53) -->
-            <article class="carousel-item" data-full-img="./images/Invertir%20una%20palabra%20con%20una%20pila@1x.png"
+            <article class="carousel-item" data-albums="pilas" data-full-img="./images/Invertir%20una%20palabra%20con%20una%20pila@1x.png"
               data-img-title="Infografía: Invertir una Palabra con una Pila en C++ (LIFO)" title="Toca para ampliar y explorar con zoom">
               <div class="carousel-item-img-wrap">
-                <img src="./images/Invertir%20una%20palabra%20con%20una%20pila@1x.png" alt="Infografía de Invertir una palabra usando una pila de nodos en C++" loading="lazy">
+                <img src="./images/Invertir%20una%20palabra%20con%20una%20pila@1x.png" alt="Infografía: Invertir una Palabra con una Pila en C++ (LIFO)" loading="lazy">
                 <span class="carousel-item-badge">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="11" cy="11" r="8"></circle>
@@ -2127,25 +2593,27 @@
                 </span>
               </div>
               <div class="carousel-item-info">
-                <div class="carousel-item-date-text">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <div class="infografia-meta-row">
+                  <div class="carousel-item-date-text">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                     <line x1="16" y1="2" x2="16" y2="6"></line>
                     <line x1="8" y1="2" x2="8" y2="6"></line>
                     <line x1="3" y1="10" x2="21" y2="10"></line>
                   </svg>
-                  21 de noviembre de 2026
+                    21 de noviembre de 2026
+                  </div>
+                  <span class="infografia-topic-pill">Pilas</span>
                 </div>
-                <h3 class="carousel-item-title">Infografía - Invertir Palabra con Pila</h3>
-                <p class="carousel-item-subtitle">Uso de la propiedad LIFO con nodos de caracteres: apilar letras de izquierda a derecha y desapilarlas en orden inverso</p>
+                <h3 class="carousel-item-title">Invertir Palabra con Pila</h3>
+                <p class="carousel-item-subtitle">Uso de la propiedad LIFO con nodos de caracteres: apilar letras y desapilarlas en orden inverso</p>
               </div>
             </article>
 
-            <!-- Item 3: Infografía_ Invertir una Cola con Pila Auxiliar.png (18 Nov 2026 11:36) -->
-            <article class="carousel-item" data-full-img="./images/Infograf%C3%ADa_%20Invertir%20una%20Cola%20con%20Pila%20Auxiliar.png"
+            <article class="carousel-item" data-albums="pilas colas" data-full-img="./images/Infograf%C3%ADa_%20Invertir%20una%20Cola%20con%20Pila%20Auxiliar.png"
               data-img-title="Infografía: Invertir una Cola con una Pila Auxiliar en C++" title="Toca para ampliar y explorar con zoom">
               <div class="carousel-item-img-wrap">
-                <img src="./images/Infograf%C3%ADa_%20Invertir%20una%20Cola%20con%20Pila%20Auxiliar.png" alt="Infografía de Invertir una Cola con una Pila Auxiliar en C++" loading="lazy">
+                <img src="./images/Infograf%C3%ADa_%20Invertir%20una%20Cola%20con%20Pila%20Auxiliar.png" alt="Infografía: Invertir una Cola con una Pila Auxiliar en C++" loading="lazy">
                 <span class="carousel-item-badge">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="11" cy="11" r="8"></circle>
@@ -2157,25 +2625,27 @@
                 </span>
               </div>
               <div class="carousel-item-info">
-                <div class="carousel-item-date-text">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <div class="infografia-meta-row">
+                  <div class="carousel-item-date-text">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                     <line x1="16" y1="2" x2="16" y2="6"></line>
                     <line x1="8" y1="2" x2="8" y2="6"></line>
                     <line x1="3" y1="10" x2="21" y2="10"></line>
                   </svg>
-                  18 de noviembre de 2026
+                    18 de noviembre de 2026
+                  </div>
+                  <span class="infografia-topic-pill">Pilas y Colas</span>
                 </div>
-                <h3 class="carousel-item-title">Infografía - Invertir una Cola con Pila Auxiliar</h3>
+                <h3 class="carousel-item-title">Invertir Cola con Pila Auxiliar</h3>
                 <p class="carousel-item-subtitle">Algoritmo O(N) que aprovecha la propiedad LIFO de la pila para revertir el orden FIFO de la cola</p>
               </div>
             </article>
 
-            <!-- Item 2: infografia-funcion-estavacia-cola.png (18 Nov 2026 06:40) -->
-            <article class="carousel-item" data-full-img="./images/infografia-funcion-estavacia-cola.png"
+            <article class="carousel-item" data-albums="pilas colas" data-full-img="./images/infografia-funcion-estavacia-cola.png"
               data-img-title="Infografía: Función estaVacia() en Pilas y Colas (LIFO / FIFO)" title="Toca para ampliar y explorar con zoom">
               <div class="carousel-item-img-wrap">
-                <img src="./images/infografia-funcion-estavacia-cola.png" alt="Infografía de Función estaVacia() con Listas Enlazadas en C++" loading="lazy">
+                <img src="./images/infografia-funcion-estavacia-cola.png" alt="Infografía: Función estaVacia() en Pilas y Colas (LIFO / FIFO)" loading="lazy">
                 <span class="carousel-item-badge">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="11" cy="11" r="8"></circle>
@@ -2187,25 +2657,27 @@
                 </span>
               </div>
               <div class="carousel-item-info">
-                <div class="carousel-item-date-text">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <div class="infografia-meta-row">
+                  <div class="carousel-item-date-text">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                     <line x1="16" y1="2" x2="16" y2="6"></line>
                     <line x1="8" y1="2" x2="8" y2="6"></line>
                     <line x1="3" y1="10" x2="21" y2="10"></line>
                   </svg>
-                  18 de noviembre de 2026
+                    18 de noviembre de 2026
+                  </div>
+                  <span class="infografia-topic-pill">Pilas y Colas</span>
                 </div>
-                <h3 class="carousel-item-title">Infografía - ¿Está vacía? (estaVacia)</h3>
+                <h3 class="carousel-item-title">¿Está vacía? (estaVacia)</h3>
                 <p class="carousel-item-subtitle">Función guardia O(1) con listas enlazadas: comprobación de puntero tope/frente == nullptr</p>
               </div>
             </article>
 
-            <!-- Item 2: infografia-desencolar-en-una-cola.png (18 Nov 2026 06:33) -->
-            <article class="carousel-item" data-full-img="./images/infografia-desencolar-en-una-cola.png"
+            <article class="carousel-item" data-albums="colas" data-full-img="./images/infografia-desencolar-en-una-cola.png"
               data-img-title="Infografía: Desencolar en una Cola (FIFO) con Listas Enlazadas" title="Toca para ampliar y explorar con zoom">
               <div class="carousel-item-img-wrap">
-                <img src="./images/infografia-desencolar-en-una-cola.png" alt="Infografía de Función desencolar() en Cola FIFO con Listas Enlazadas" loading="lazy">
+                <img src="./images/infografia-desencolar-en-una-cola.png" alt="Infografía: Desencolar en una Cola (FIFO) con Listas Enlazadas" loading="lazy">
                 <span class="carousel-item-badge">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="11" cy="11" r="8"></circle>
@@ -2217,25 +2689,27 @@
                 </span>
               </div>
               <div class="carousel-item-info">
-                <div class="carousel-item-date-text">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <div class="infografia-meta-row">
+                  <div class="carousel-item-date-text">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                     <line x1="16" y1="2" x2="16" y2="6"></line>
                     <line x1="8" y1="2" x2="8" y2="6"></line>
                     <line x1="3" y1="10" x2="21" y2="10"></line>
                   </svg>
-                  18 de noviembre de 2026
+                    18 de noviembre de 2026
+                  </div>
+                  <span class="infografia-topic-pill">Colas</span>
                 </div>
-                <h3 class="carousel-item-title">Infografía - Desencolar en una Cola (FIFO)</h3>
+                <h3 class="carousel-item-title">Desencolar en una Cola (FIFO)</h3>
                 <p class="carousel-item-subtitle">Operación desencolar() O(1) con listas enlazadas, avance de frente, delete aux y caso de un solo dato</p>
               </div>
             </article>
 
-            <!-- Item 3: infografia-funciones-basicas-pilas.png (17 Nov 2026) -->
-            <article class="carousel-item" data-full-img="./images/infografia-funciones-basicas-pilas.png"
+            <article class="carousel-item" data-albums="pilas" data-full-img="./images/infografia-funciones-basicas-pilas.png"
               data-img-title="Infografía: Funciones Básicas de una Pila con Nodos en C++" title="Toca para ampliar y explorar con zoom">
               <div class="carousel-item-img-wrap">
-                <img src="./images/infografia-funciones-basicas-pilas.png" alt="Infografía de Funciones Básicas de una Pila con Nodos en C++ (Apilar, Desapilar, VerTope, EstaVacia)" loading="lazy">
+                <img src="./images/infografia-funciones-basicas-pilas.png" alt="Infografía: Funciones Básicas de una Pila con Nodos en C++" loading="lazy">
                 <span class="carousel-item-badge">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="11" cy="11" r="8"></circle>
@@ -2247,25 +2721,27 @@
                 </span>
               </div>
               <div class="carousel-item-info">
-                <div class="carousel-item-date-text">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <div class="infografia-meta-row">
+                  <div class="carousel-item-date-text">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                     <line x1="16" y1="2" x2="16" y2="6"></line>
                     <line x1="8" y1="2" x2="8" y2="6"></line>
                     <line x1="3" y1="10" x2="21" y2="10"></line>
                   </svg>
-                  17 de noviembre de 2026
+                    17 de noviembre de 2026
+                  </div>
+                  <span class="infografia-topic-pill">Pilas</span>
                 </div>
-                <h3 class="carousel-item-title">Infografía - Funciones Básicas de una Pila</h3>
+                <h3 class="carousel-item-title">Funciones Básicas de una Pila</h3>
                 <p class="carousel-item-subtitle">Operaciones con nodos (apilar, desapilar, verTope, estaVacia), gestión de punteros y memoria</p>
               </div>
             </article>
 
-            <!-- Item 2: infografia-encolar-en-una-cola.png (14 Nov 2026) -->
-            <article class="carousel-item" data-full-img="./images/infografia-encolar-en-una-cola.png"
+            <article class="carousel-item" data-albums="colas" data-full-img="./images/infografia-encolar-en-una-cola.png"
               data-img-title="Infografía: Encolar en una Cola (FIFO) con Listas Enlazadas" title="Toca para ampliar y explorar con zoom">
               <div class="carousel-item-img-wrap">
-                <img src="./images/infografia-encolar-en-una-cola.png" alt="Infografía de Función encolar() en Cola FIFO con Listas Enlazadas" loading="lazy">
+                <img src="./images/infografia-encolar-en-una-cola.png" alt="Infografía: Encolar en una Cola (FIFO) con Listas Enlazadas" loading="lazy">
                 <span class="carousel-item-badge">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="11" cy="11" r="8"></circle>
@@ -2277,25 +2753,27 @@
                 </span>
               </div>
               <div class="carousel-item-info">
-                <div class="carousel-item-date-text">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <div class="infografia-meta-row">
+                  <div class="carousel-item-date-text">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                     <line x1="16" y1="2" x2="16" y2="6"></line>
                     <line x1="8" y1="2" x2="8" y2="6"></line>
                     <line x1="3" y1="10" x2="21" y2="10"></line>
                   </svg>
-                  14 de noviembre de 2026
+                    14 de noviembre de 2026
+                  </div>
+                  <span class="infografia-topic-pill">Colas</span>
                 </div>
-                <h3 class="carousel-item-title">Infografía - Encolar en una Cola (FIFO)</h3>
+                <h3 class="carousel-item-title">Encolar en una Cola (FIFO)</h3>
                 <p class="carousel-item-subtitle">Operación encolar() O(1) con listas enlazadas, punteros frente/fin y manejo de cola vacía</p>
               </div>
             </article>
 
-            <!-- Item 2: infografia_funcion_tope_pila.png (13 Nov 2026) -->
-            <article class="carousel-item" data-full-img="./images/infografia_funcion_tope_pila.png"
+            <article class="carousel-item" data-albums="pilas" data-full-img="./images/infografia_funcion_tope_pila.png"
               data-img-title="Infografía: Función verTope() en Pilas (Listas Enlazadas)" title="Toca para ampliar y explorar con zoom">
               <div class="carousel-item-img-wrap">
-                <img src="./images/infografia_funcion_tope_pila.png" alt="Infografía de Función verTope() en Pilas con Listas Enlazadas" loading="lazy">
+                <img src="./images/infografia_funcion_tope_pila.png" alt="Infografía: Función verTope() en Pilas (Listas Enlazadas)" loading="lazy">
                 <span class="carousel-item-badge">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="11" cy="11" r="8"></circle>
@@ -2307,25 +2785,27 @@
                 </span>
               </div>
               <div class="carousel-item-info">
-                <div class="carousel-item-date-text">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <div class="infografia-meta-row">
+                  <div class="carousel-item-date-text">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                     <line x1="16" y1="2" x2="16" y2="6"></line>
                     <line x1="8" y1="2" x2="8" y2="6"></line>
                     <line x1="3" y1="10" x2="21" y2="10"></line>
                   </svg>
-                  13 de noviembre de 2026
+                    13 de noviembre de 2026
+                  </div>
+                  <span class="infografia-topic-pill">Pilas</span>
                 </div>
-                <h3 class="carousel-item-title">Infografía - Función verTope() en Pilas</h3>
+                <h3 class="carousel-item-title">Función verTope() en Pilas</h3>
                 <p class="carousel-item-subtitle">Lectura O(1) del tope con listas enlazadas, validación de pila vacía y paso por referencia</p>
               </div>
             </article>
 
-            <!-- Item 3: deque_infografia.png (4 Nov 2026 11:35) -->
-            <article class="carousel-item" data-full-img="./images/deque_infografia.png"
-              data-img-title="Infografía: Deque en C++ (Doble Extremo)" title="Toca para ampliar y explorar con zoom">
+            <article class="carousel-item" data-albums="fundamentos" data-full-img="./images/infografia-notacion-big-o.png"
+              data-img-title="Infografía: Notación Big O en C++" title="Toca para ampliar y explorar con zoom">
               <div class="carousel-item-img-wrap">
-                <img src="./images/deque_infografia.png" alt="Infografía de Deque en C++ (Doble Extremo)" loading="lazy">
+                <img src="./images/infografia-notacion-big-o.png" alt="Infografía: Notación Big O en C++" loading="lazy">
                 <span class="carousel-item-badge">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="11" cy="11" r="8"></circle>
@@ -2337,25 +2817,91 @@
                 </span>
               </div>
               <div class="carousel-item-info">
-                <div class="carousel-item-date-text">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <div class="infografia-meta-row">
+                  <div class="carousel-item-date-text">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                     <line x1="16" y1="2" x2="16" y2="6"></line>
                     <line x1="8" y1="2" x2="8" y2="6"></line>
                     <line x1="3" y1="10" x2="21" y2="10"></line>
                   </svg>
-                  4 de noviembre de 2026
+                    6 de noviembre de 2026
+                  </div>
+                  <span class="infografia-topic-pill">Fundamentos</span>
                 </div>
-                <h3 class="carousel-item-title">Infografía - Deque en C++ (Doble Extremo)</h3>
+                <h3 class="carousel-item-title">Notación Big O</h3>
+                <p class="carousel-item-subtitle">Complejidad temporal y espacial: jerarquías O(1), O(log n), O(n), O(n log n) y O(n²)</p>
+              </div>
+            </article>
+
+            <article class="carousel-item" data-albums="pilas" data-full-img="./images/infografia-pilas-desde-cero-nodos.png"
+              data-img-title="Infografía: Pilas desde Cero con Nodos en C++" title="Toca para ampliar y explorar con zoom">
+              <div class="carousel-item-img-wrap">
+                <img src="./images/infografia-pilas-desde-cero-nodos.png" alt="Infografía: Pilas desde Cero con Nodos en C++" loading="lazy">
+                <span class="carousel-item-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                  </svg>
+                  Toca para ampliar
+                </span>
+              </div>
+              <div class="carousel-item-info">
+                <div class="infografia-meta-row">
+                  <div class="carousel-item-date-text">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                    5 de noviembre de 2026
+                  </div>
+                  <span class="infografia-topic-pill">Pilas</span>
+                </div>
+                <h3 class="carousel-item-title">Pilas desde Cero (Nodos)</h3>
+                <p class="carousel-item-subtitle">Construcción de una pila dinámica con struct Nodo, puntero tope y gestión manual de memoria</p>
+              </div>
+            </article>
+
+            <article class="carousel-item" data-albums="deque" data-full-img="./images/deque_infografia.png"
+              data-img-title="Infografía: Deque en C++ (Doble Extremo)" title="Toca para ampliar y explorar con zoom">
+              <div class="carousel-item-img-wrap">
+                <img src="./images/deque_infografia.png" alt="Infografía: Deque en C++ (Doble Extremo)" loading="lazy">
+                <span class="carousel-item-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                  </svg>
+                  Toca para ampliar
+                </span>
+              </div>
+              <div class="carousel-item-info">
+                <div class="infografia-meta-row">
+                  <div class="carousel-item-date-text">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                    4 de noviembre de 2026
+                  </div>
+                  <span class="infografia-topic-pill">Deque</span>
+                </div>
+                <h3 class="carousel-item-title">Deque en C++ (Doble Extremo)</h3>
                 <p class="carousel-item-subtitle">Operaciones en ambos extremos (push/pop front y back), lista doble y std::deque</p>
               </div>
             </article>
 
-            <!-- Item 4: colas-en-c++.png (4 Nov 2026 06:11) -->
-            <article class="carousel-item" data-full-img="./images/colas-en-c++.png"
+            <article class="carousel-item" data-albums="colas" data-full-img="./images/colas-en-c++.png"
               data-img-title="Infografía: Colas en C++ (FIFO)" title="Toca para ampliar y explorar con zoom">
               <div class="carousel-item-img-wrap">
-                <img src="./images/colas-en-c++.png" alt="Infografía de Colas en C++ (FIFO)" loading="lazy">
+                <img src="./images/colas-en-c++.png" alt="Infografía: Colas en C++ (FIFO)" loading="lazy">
                 <span class="carousel-item-badge">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="11" cy="11" r="8"></circle>
@@ -2367,25 +2913,27 @@
                 </span>
               </div>
               <div class="carousel-item-info">
-                <div class="carousel-item-date-text">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <div class="infografia-meta-row">
+                  <div class="carousel-item-date-text">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                     <line x1="16" y1="2" x2="16" y2="6"></line>
                     <line x1="8" y1="2" x2="8" y2="6"></line>
                     <line x1="3" y1="10" x2="21" y2="10"></line>
                   </svg>
-                  4 de noviembre de 2026
+                    4 de noviembre de 2026
+                  </div>
+                  <span class="infografia-topic-pill">Colas</span>
                 </div>
-                <h3 class="carousel-item-title">Infografía - Colas en C++ (FIFO)</h3>
+                <h3 class="carousel-item-title">Colas en C++ (FIFO)</h3>
                 <p class="carousel-item-subtitle">Principio FIFO (frente y fin), cola circular, lista enlazada y std::queue</p>
               </div>
             </article>
 
-            <!-- Item 5: infografia-listas.en-cmasmas.png (31 Oct 2026) -->
-            <article class="carousel-item" data-full-img="./images/infografia-listas.en-cmasmas.png"
+            <article class="carousel-item" data-albums="listas" data-full-img="./images/infografia-listas.en-cmasmas.png"
               data-img-title="Infografía: Listas en C++ (std::list)" title="Toca para ampliar y explorar con zoom">
               <div class="carousel-item-img-wrap">
-                <img src="./images/infografia-listas.en-cmasmas.png" alt="Infografía de Listas en C++ (std::list)" loading="lazy">
+                <img src="./images/infografia-listas.en-cmasmas.png" alt="Infografía: Listas en C++ (std::list)" loading="lazy">
                 <span class="carousel-item-badge">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="11" cy="11" r="8"></circle>
@@ -2397,25 +2945,27 @@
                 </span>
               </div>
               <div class="carousel-item-info">
-                <div class="carousel-item-date-text">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <div class="infografia-meta-row">
+                  <div class="carousel-item-date-text">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                     <line x1="16" y1="2" x2="16" y2="6"></line>
                     <line x1="8" y1="2" x2="8" y2="6"></line>
                     <line x1="3" y1="10" x2="21" y2="10"></line>
                   </svg>
-                  31 de octubre de 2026
+                    31 de octubre de 2026
+                  </div>
+                  <span class="infografia-topic-pill">Listas</span>
                 </div>
-                <h3 class="carousel-item-title">Infografía - Listas en C++ (std::list)</h3>
+                <h3 class="carousel-item-title">Listas en C++ (std::list)</h3>
                 <p class="carousel-item-subtitle">Lista doblemente enlazada, funciones miembro (push/pop) y operaciones O(1)</p>
               </div>
             </article>
 
-            <!-- Item 6: pilas-infografia.png (30 Oct 2026) -->
-            <article class="carousel-item" data-full-img="./images/pilas-infografia.png"
+            <article class="carousel-item" data-albums="pilas" data-full-img="./images/pilas-infografia.png"
               data-img-title="Infografía: Pilas en C++ (LIFO)" title="Toca para ampliar y explorar con zoom">
               <div class="carousel-item-img-wrap">
-                <img src="./images/pilas-infografia.png" alt="Infografía de Pilas en C++ (LIFO)" loading="lazy">
+                <img src="./images/pilas-infografia.png" alt="Infografía: Pilas en C++ (LIFO)" loading="lazy">
                 <span class="carousel-item-badge">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="11" cy="11" r="8"></circle>
@@ -2427,25 +2977,27 @@
                 </span>
               </div>
               <div class="carousel-item-info">
-                <div class="carousel-item-date-text">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <div class="infografia-meta-row">
+                  <div class="carousel-item-date-text">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                     <line x1="16" y1="2" x2="16" y2="6"></line>
                     <line x1="8" y1="2" x2="8" y2="6"></line>
                     <line x1="3" y1="10" x2="21" y2="10"></line>
                   </svg>
-                  30 de octubre de 2026
+                    30 de octubre de 2026
+                  </div>
+                  <span class="infografia-topic-pill">Pilas</span>
                 </div>
-                <h3 class="carousel-item-title">Infografía - Pilas en C++ (LIFO)</h3>
+                <h3 class="carousel-item-title">Pilas en C++ (LIFO)</h3>
                 <p class="carousel-item-subtitle">Implementación (arreglo, vector, lista, std::stack) y búsqueda con pila auxiliar</p>
               </div>
             </article>
 
-            <!-- Item 7: infografia3.png (27 Oct 2026) -->
-            <article class="carousel-item" data-full-img="./images/infografia3.png"
+            <article class="carousel-item" data-albums="arreglos fundamentos" data-full-img="./images/infografia3.png"
               data-img-title="Infografía: Ordenamiento Quicksort en C++" title="Toca para ampliar y explorar con zoom">
               <div class="carousel-item-img-wrap">
-                <img src="./images/infografia3.png" alt="Infografía de Ordenamiento Quicksort en C++" loading="lazy">
+                <img src="./images/infografia3.png" alt="Infografía: Ordenamiento Quicksort en C++" loading="lazy">
                 <span class="carousel-item-badge">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="11" cy="11" r="8"></circle>
@@ -2457,25 +3009,27 @@
                 </span>
               </div>
               <div class="carousel-item-info">
-                <div class="carousel-item-date-text">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <div class="infografia-meta-row">
+                  <div class="carousel-item-date-text">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                     <line x1="16" y1="2" x2="16" y2="6"></line>
                     <line x1="8" y1="2" x2="8" y2="6"></line>
                     <line x1="3" y1="10" x2="21" y2="10"></line>
                   </svg>
-                  27 de octubre de 2026
+                    27 de octubre de 2026
+                  </div>
+                  <span class="infografia-topic-pill">Ordenamiento</span>
                 </div>
-                <h3 class="carousel-item-title">Infografía - Ordenamiento Quicksort</h3>
+                <h3 class="carousel-item-title">Ordenamiento Quicksort</h3>
                 <p class="carousel-item-subtitle">Elegir un pivote, función particionar, recursión y traza paso a paso</p>
               </div>
             </article>
 
-            <!-- Item 8: infografia2.png (24 Oct 2026 11:37) -->
-            <article class="carousel-item" data-full-img="./images/infografia2.png"
+            <article class="carousel-item" data-albums="listas" data-full-img="./images/infografia2.png"
               data-img-title="Infografía: Lista enlazada en C++ desde cero" title="Toca para ampliar y explorar con zoom">
               <div class="carousel-item-img-wrap">
-                <img src="./images/infografia2.png" alt="Infografía de Lista Enlazada en C++ desde Cero" loading="lazy">
+                <img src="./images/infografia2.png" alt="Infografía: Lista enlazada en C++ desde cero" loading="lazy">
                 <span class="carousel-item-badge">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="11" cy="11" r="8"></circle>
@@ -2487,25 +3041,27 @@
                 </span>
               </div>
               <div class="carousel-item-info">
-                <div class="carousel-item-date-text">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <div class="infografia-meta-row">
+                  <div class="carousel-item-date-text">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                     <line x1="16" y1="2" x2="16" y2="6"></line>
                     <line x1="8" y1="2" x2="8" y2="6"></line>
                     <line x1="3" y1="10" x2="21" y2="10"></line>
                   </svg>
-                  24 de octubre de 2026
+                    24 de octubre de 2026
+                  </div>
+                  <span class="infografia-topic-pill">Listas</span>
                 </div>
-                <h3 class="carousel-item-title">Infografía - Lista Enlazada desde Cero</h3>
+                <h3 class="carousel-item-title">Lista Enlazada desde Cero</h3>
                 <p class="carousel-item-subtitle">Estructura del nodo, punteros, función de recorrido y memoria</p>
               </div>
             </article>
 
-            <!-- Item 9: Infografia_01.png (24 Oct 2026 10:17) -->
-            <article class="carousel-item" data-full-img="./images/Infografia_01.png"
+            <article class="carousel-item" data-albums="fundamentos" data-full-img="./images/Infografia_01.png"
               data-img-title="Infografía: Paso por valor vs. paso por referencia en C++" title="Toca para ampliar y explorar con zoom">
               <div class="carousel-item-img-wrap">
-                <img src="./images/Infografia_01.png" alt="Infografía de Paso por Valor vs Referencia" loading="lazy">
+                <img src="./images/Infografia_01.png" alt="Infografía: Paso por valor vs. paso por referencia en C++" loading="lazy">
                 <span class="carousel-item-badge">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="11" cy="11" r="8"></circle>
@@ -2517,22 +3073,26 @@
                 </span>
               </div>
               <div class="carousel-item-info">
-                <div class="carousel-item-date-text">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <div class="infografia-meta-row">
+                  <div class="carousel-item-date-text">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                     <line x1="16" y1="2" x2="16" y2="6"></line>
                     <line x1="8" y1="2" x2="8" y2="6"></line>
                     <line x1="3" y1="10" x2="21" y2="10"></line>
                   </svg>
-                  24 de octubre de 2026
+                    24 de octubre de 2026
+                  </div>
+                  <span class="infografia-topic-pill">Fundamentos</span>
                 </div>
-                <h3 class="carousel-item-title">Infografía - Paso por Valor vs Referencia</h3>
+                <h3 class="carousel-item-title">Paso por Valor vs Referencia</h3>
                 <p class="carousel-item-subtitle">Comportamiento en memoria RAM y sintaxis en C++</p>
               </div>
             </article>
-          </div>
+        </div>
 
-          <button type="button" class="carousel-nav-btn next" aria-label="Infografía siguiente" onclick="scrollCarousel('infografiasTrack', 1)">&rsaquo;</button>
+        <div class="album-expand-wrap" id="albumExpandWrap">
+          <button type="button" class="album-expand-btn" id="btnToggleAllInfografias">Ver todas las infografías (32)</button>
         </div>
       </div>
 
@@ -3364,10 +3924,78 @@
       });
     })();
 
-    // Iniciar auto-scroll continuo y fluido en los carruseles si tienen elementos suficientes
+    // Iniciar auto-scroll continuo y fluido en el carrusel de videos
     window.addEventListener('DOMContentLoaded', () => {
-      initFluidAutoScroll('infografiasTrack', 0.65);
       initFluidAutoScroll('videosTrack', 0.65);
+
+      // Filtrado por álbumes y paginación sobria para infografías
+      (function initInfografiasAlbums() {
+        const grid = document.getElementById('infografiasTrack');
+        const filterBar = document.getElementById('albumFilterBar');
+        const expandWrap = document.getElementById('albumExpandWrap');
+        const expandBtn = document.getElementById('btnToggleAllInfografias');
+        if (!grid || !filterBar) return;
+
+        const cards = Array.from(grid.querySelectorAll('.carousel-item'));
+        const INITIAL_VISIBLE = 6;
+        let activeAlbum = 'todos';
+        let showAllInTodos = false;
+
+        // Actualizar contadores de cada pestaña
+        filterBar.querySelectorAll('.album-tab-btn').forEach(btn => {
+          const album = btn.getAttribute('data-album');
+          const countEl = btn.querySelector('.album-tab-count');
+          if (!countEl) return;
+          if (album === 'todos') {
+            countEl.textContent = cards.length;
+          } else {
+            const count = cards.filter(c => (c.getAttribute('data-albums') || '').split(/\s+/).includes(album)).length;
+            countEl.textContent = count;
+          }
+        });
+
+        function renderAlbums() {
+          const matching = cards.filter(c => {
+            if (activeAlbum === 'todos') return true;
+            return (c.getAttribute('data-albums') || '').split(/\s+/).includes(activeAlbum);
+          });
+
+          const limit = (activeAlbum === 'todos' && !showAllInTodos) ? INITIAL_VISIBLE : matching.length;
+
+          cards.forEach(c => c.classList.add('is-hidden-album'));
+          matching.forEach((c, idx) => {
+            if (idx < limit) c.classList.remove('is-hidden-album');
+          });
+
+          if (expandWrap && expandBtn) {
+            if (activeAlbum === 'todos' && matching.length > INITIAL_VISIBLE) {
+              expandWrap.style.display = 'block';
+              expandBtn.textContent = showAllInTodos
+                ? 'Mostrar solo las 6 más recientes'
+                : `Ver todas las infografías (${matching.length})`;
+            } else {
+              expandWrap.style.display = 'none';
+            }
+          }
+        }
+
+        filterBar.addEventListener('click', (e) => {
+          const btn = e.target.closest('.album-tab-btn');
+          if (!btn) return;
+          activeAlbum = btn.getAttribute('data-album') || 'todos';
+          filterBar.querySelectorAll('.album-tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+          renderAlbums();
+        });
+
+        if (expandBtn) {
+          expandBtn.addEventListener('click', () => {
+            showAllInTodos = !showAllInTodos;
+            renderAlbums();
+          });
+        }
+
+        renderAlbums();
+      })();
 
       // Scroll a anclas si aplica
       if (window.location.hash === '#horarios') {
