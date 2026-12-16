@@ -398,14 +398,88 @@
       font-style: italic;
     }
 
+    .horarios-archive-note {
+      margin-top: 10px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      color: #475569;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 3px solid #64748b;
+      border-radius: 4px;
+      line-height: 1.45;
+    }
+
     /* Seccion contacto */
     .contact-card {
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 20px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 18px 20px;
       background: #fafafa;
-      line-height: 1.8;
-      font-size: 0.95rem;
+      line-height: 1.65;
+      font-size: 0.9rem;
+    }
+
+    .contact-layout {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .monitor-photo-wrap {
+      width: 78px;
+      height: 78px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #e6f4f1;
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .monitor-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .monitor-photo-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #00594e;
+      letter-spacing: 0.04em;
+    }
+
+    .contact-details {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .contact-details p {
+      margin: 2px 0;
+    }
+
+    .monitor-farewell {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.85rem;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    .monitor-farewell strong {
+      color: #0f172a;
     }
 
     .contact-card a {
@@ -3479,17 +3553,33 @@
       </div>
       <p class="table-note">* Asiste con tus preguntas concretas o código fuente para optimizar el tiempo de asesoría.
       </p>
+      <div class="horarios-archive-note">
+        <strong>Nota de archivo (2026):</strong> Estos horarios corresponden al periodo de monitoría 2026. Finalizado el semestre, este portal queda publicado como material de consulta libre.
+      </div>
     </section>
 
     <!-- CONTACTO -->
     <section id="contacto">
-      <h2>Contacto</h2>
+      <h2>Contacto y Créditos</h2>
       <div class="contact-card">
-        <p><strong>Monitor:</strong> Fray Santiago Fontalvo Caballero</p>
-        <p><strong>Asignatura:</strong> Estructura de Datos</p>
-        <p><strong>Correo Institucional:</strong> <a
-            href="mailto:frayfontalvo.es@unitropico.edu.co">frayfontalvo.es@unitropico.edu.co</a></p>
-        <p>Atención presencial en los salones asignados durante las horas indicadas en la tabla de horarios.</p>
+        <div class="contact-layout">
+          <!-- Reemplaza ./images/santiago-monitor.jpg con tu foto cuando la subas -->
+          <div class="monitor-photo-wrap" title="Fray Santiago Fontalvo Caballero">
+            <img src="./images/santiago-monitor.jpg" alt="Fray Santiago Fontalvo Caballero"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <span class="monitor-photo-fallback" aria-hidden="true">SF</span>
+          </div>
+          <div class="contact-details">
+            <p><strong>Monitor:</strong> Fray Santiago Fontalvo Caballero</p>
+            <p><strong>Programa:</strong> Estudiante de Ingeniería de Sistemas — Décimo semestre (2026)</p>
+            <p><strong>Asignatura:</strong> Estructura de Datos</p>
+            <p><strong>Correo Institucional:</strong> <a
+                href="mailto:frayfontalvo.es@unitropico.edu.co">frayfontalvo.es@unitropico.edu.co</a></p>
+          </div>
+        </div>
+        <div class="monitor-farewell">
+          <strong>2026 — Hasta aquí estuvo Santiago editando este portal.</strong> Todo el material (guías, infografías, presentaciones, cápsulas y ejercicios en C++) queda en línea como archivo de consulta libre mientras exista GitHub. ¡Muchos éxitos con Estructura de Datos!
+        </div>
       </div>
     </section>
 
